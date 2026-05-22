@@ -1,0 +1,20 @@
+poll_interval_seconds: 1800
+score_threshold: 75
+daily_tailor_cap: 15
+max_jobs_per_discovery_run: 50
+max_tailor_per_cycle: 10
+linkedin_search_enabled: true
+linkedin_search_interval_hours: 2
+linkedin_max_cards_per_run: 50
+
+search:
+  keywords:
+    - "Principal Software Engineer"
+    - "Staff Engineer"
+  location: "India"
+  remote: true
+
+preferences:
+  exclude_keywords:
+    - "intern"
+    - "junior"

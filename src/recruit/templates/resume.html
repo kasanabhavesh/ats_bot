@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <style>
+    body { font-family: Helvetica, Arial, sans-serif; font-size: 11pt; color: #222; margin: 36px; }
+    h1 { font-size: 22pt; margin: 0 0 4px; }
+    h2 { font-size: 12pt; margin: 18px 0 6px; border-bottom: 1px solid #ccc; }
+    .meta { color: #555; font-size: 10pt; margin-bottom: 12px; }
+    .section { margin-bottom: 10px; }
+    ul { margin: 4px 0 8px 18px; padding: 0; }
+    li { margin-bottom: 3px; }
+    .role { font-weight: bold; }
+    .dates { color: #666; font-size: 9.5pt; }
+  </style>
+</head>
+<body>
+  <h1>{{ basics.name }}</h1>
+  <div class="meta">{{ basics.title }} · {{ basics.location }} · {{ basics.email }} · {{ basics.phone }}</div>
+  <div class="section"><p>{{ basics.summary }}</p></div>
+
+  <h2>Experience</h2>
+  {% for exp in experience %}
+  <div class="section">
+    <div class="role">{{ exp.role }} — {{ exp.company }}</div>
+    <div class="dates">{{ exp.start }} – {{ exp.end }} · {{ exp.location }}</div>
+    <ul>
+      {% for h in exp.highlights %}<li>{{ h }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endfor %}
+
+  <h2>Skills</h2>
+  {% for cat in skills %}
+  <div class="section"><strong>{{ cat.category }}:</strong> {{ cat.items | join(', ') }}</div>
+  {% endfor %}
+
+  {% if projects %}
+  <h2>Projects</h2>
+  {% for p in projects %}
+  <div class="section">
+    <div class="role">{{ p.name }}</div>
+    <p>{{ p.summary }} {{ p.impact }}</p>
+  </div>
+  {% endfor %}
+  {% endif %}
+</body>
+</html>
